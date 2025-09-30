@@ -1,0 +1,21 @@
+code,term,category,description,sanskrit,englishTranslation,ayushSystem,confidence,icdTM2,icdBiomedicine
+NM001,वात दोष,Dosha,Primary biological energy responsible for movement and circulation,वात,Vata Dosha,Ayurveda,0.92,ICD11-91534315,M79.9
+NM002,पित्त दोष,Dosha,Primary biological energy responsible for metabolism and transformation,पित्त,Pitta Dosha,Ayurveda,0.89,ICD11-87465123,K59.9
+NM003,कफ दोष,Dosha,Primary biological energy responsible for structure and lubrication,कफ,Kapha Dosha,Ayurveda,0.94,ICD11-65432187,J44.9
+NM004,त्रिदोष असंतुलन,Disease,Imbalance of the three primary doshas causing disease,त्रिदोष,Tridosha Imbalance,Ayurveda,0.87,ICD11-32198765,Z73.3
+NM005,ज्वर,Symptom,Fever or elevated body temperature,ज्वर,Fever,Ayurveda,0.91,ICD11-10785606,R50.9
+NM006,कास,Symptom,Cough or respiratory irritation,कास,Cough,Ayurveda,0.88,ICD11-45678912,R05
+NM007,श्वास,Disease,Breathing difficulties or asthma,श्वास,Dyspnea,Ayurveda,0.86,ICD11-78912345,J45.9
+NM008,अम्लपित्त,Disease,Hyperacidity or gastric disorders,अम्लपित्त,Hyperacidity,Ayurveda,0.83,ICD11-34567891,K21.9
+NM009,संधिवात,Disease,Joint pain or arthritis,संधिवात,Arthritis,Ayurveda,0.90,ICD11-56789123,M13.9
+NM010,अर्श,Disease,Hemorrhoids or piles,अर्श,Hemorrhoids,Ayurveda,0.77,ICD11-89123456,K64.9
+NM011,प्रमेह,Disease,Diabetes or urinary disorders,प्रमेह,Diabetes,Ayurveda,0.93,ICD11-12345678,E14.9
+NM012,कुष्ठ,Disease,Skin diseases or leprosy,कुष्ठ,Skin Disease,Ayurveda,0.81,ICD11-23456789,L30.9
+NM013,उदर रोग,Disease,Abdominal diseases,उदर रोग,Abdominal Disease,Ayurveda,0.84,ICD11-67891234,K92.9
+NM014,हृदय रोग,Disease,Heart diseases,हृदय रोग,Heart Disease,Ayurveda,0.89,ICD11-78945612,I25.9
+NM015,मानसिक रोग,Disease,Mental disorders,मानसिक रोग,Mental Disease,Ayurveda,0.76,ICD11-45612378,F99
+NM016,अश्वगंधा,Medicine,Adaptogenic herb for strength and vitality,अश्वगंधा,Ashwagandha,Ayurveda,0.95,ICD11-95123467,Z51.89
+NM017,ब्राह्मी,Medicine,Herb for memory and cognitive enhancement,ब्राह्मी,Brahmi,Ayurveda,0.97,ICD11-15975346,Z51.89
+NM018,त्रिफला,Medicine,Three-fruit combination for digestive health,त्रिफला,Triphala,Ayurveda,0.91,ICD11-75395184,Z51.89
+NM019,चूर्ण,Treatment,Powdered herbal preparation,चूर्ण,Powder,Ayurveda,0.82,ICD11-35791246,Z51.11
+NM020,क्वाथ,Treatment,Herbal decoction preparation,क्वाथ,Decoction,Ayurveda,0.87,ICD11-64829173,Z51.11

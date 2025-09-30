@@ -1,0 +1,128 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "NAMASTE-ICD11 Terminology Service API",
+    "version": "1.0.0",
+    "description": "FHIR R4-compliant API for integrating NAMASTE codes with WHO ICD-11 (TM2 & Biomedicine)",
+    "contact": {
+      "name": "Ministry of Ayush",
+      "email": "support@ayush.gov.in"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api",
+      "description": "Development server"
+    }
+  ],
+  "paths": {
+    "/namaste/search": {
+      "get": {
+        "summary": "Search NAMASTE terms",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "Search query"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "default": 10 },
+            "description": "Maximum results"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "query": { "type": "string" },
+                    "totalResults": { "type": "integer" },
+                    "results": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/NamasteCode" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fhir/CodeSystem/namaste": {
+      "get": {
+        "summary": "Get NAMASTE FHIR CodeSystem",
+        "responses": {
+          "200": {
+            "description": "FHIR CodeSystem resource",
+            "content": {
+              "application/fhir+json": {
+                "schema": { "$ref": "#/components/schemas/FHIRCodeSystem" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "NamasteCode": {
+        "type": "object",
+        "properties": {
+          "code": { "type": "string" },
+          "term": { "type": "string" },
+          "system": { "type": "string" },
+          "icdTM2": { "type": "string" },
+          "icdBiomedicine": { "type": "string" },
+          "confidence": { "type": "integer" },
+          "synonyms": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "FHIRCodeSystem": {
+        "type": "object",
+        "properties": {
+          "resourceType": { "type": "string", "enum": ["CodeSystem"] },
+          "id": { "type": "string" },
+          "url": { "type": "string" },
+          "version": { "type": "string" },
+          "name": { "type": "string" },
+          "status": { "type": "string" },
+          "concept": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": { "type": "string" },
+                "display": { "type": "string" },
+                "definition": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ]
+}
