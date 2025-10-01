@@ -21,21 +21,25 @@ class NAMASTEService {
 
   async loadCodes() {
     try {
-      // First try to load from MongoDB
-      const dbCodes = await NAMASTECode.find({}).limit(1000);
-      
-      if (dbCodes.length > 0) {
-        dbCodes.forEach(code => {
-          this.codes.set(code.code, code.toObject());
-        });
-        this.logger.info(`✅ Loaded ${dbCodes.length} NAMASTE codes from database`);
-        return;
+      // Check if mongoose is connected before attempting database operations
+      const mongoose = require('mongoose');
+      if (mongoose.connection.readyState === 1) {
+        // MongoDB is connected, try to load from database
+        const dbCodes = await NAMASTECode.find({}).limit(1000);
+        
+        if (dbCodes.length > 0) {
+          dbCodes.forEach(code => {
+            this.codes.set(code.code, code.toObject());
+          });
+          this.logger.info(`✅ Loaded ${dbCodes.length} NAMASTE codes from database`);
+          return;
+        }
       }
 
-      // Fallback to CSV and populate database
+      // Fallback to CSV (always works)
       await this.loadFromCSVAndPopulateDB();
     } catch (error) {
-      this.logger.error('❌ Failed to load NAMASTE codes from database:', error);
+      this.logger.error('❌ Failed to load NAMASTE codes from database:', error.message);
       await this.loadFromCSVAndPopulateDB();
     }
   }
@@ -66,9 +70,14 @@ class NAMASTEService {
           })
           .on('end', async () => {
             try {
-              // Save to MongoDB
-              await NAMASTECode.insertMany(codes, { ordered: false });
-              this.logger.info(`✅ Loaded and saved ${codes.length} NAMASTE codes to database`);
+              // Save to MongoDB only if connected
+              const mongoose = require('mongoose');
+              if (mongoose.connection.readyState === 1) {
+                await NAMASTECode.insertMany(codes, { ordered: false });
+                this.logger.info(`✅ Loaded and saved ${codes.length} NAMASTE codes to database`);
+              } else {
+                this.logger.info(`✅ Loaded ${codes.length} NAMASTE codes from CSV (in-memory mode)`);
+              }
             } catch (dbError) {
               this.logger.warn('Database save failed, continuing with in-memory data:', dbError.message);
             }

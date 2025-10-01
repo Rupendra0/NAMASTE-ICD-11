@@ -30,10 +30,15 @@ class DatabaseManager {
       
       const options = {
         maxPoolSize: 10,
-        serverSelectionTimeoutMS: 3000,
-        socketTimeoutMS: 30000,
-        bufferCommands: false
+        serverSelectionTimeoutMS: 5000,
+        socketTimeoutMS: 45000,
+        bufferCommands: true, // Enable buffering for better error handling
+        retryWrites: true,
+        w: 'majority'
       };
+
+      // Set mongoose to not buffer commands globally
+      mongoose.set('bufferCommands', true);
 
       this.connection = await mongoose.connect(mongoUri, options);
       this.isConnected = true;
