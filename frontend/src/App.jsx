@@ -4,6 +4,7 @@ import { Heart, Search, BarChart3, FileText, Menu, X, Lightbulb, CheckCircle2, I
 import SearchBar from './components/SearchBar';
 import SearchResults from './components/SearchResults';
 import Dashboard from './components/Dashboard';
+import { getBaseUrl, getApiUrl } from './config/api';
 
 const queryClient = new QueryClient();
 
@@ -37,7 +38,7 @@ function App() {
   useEffect(() => {
     const checkBackend = async () => {
       try {
-        const response = await fetch('http://localhost:3000/health');
+        const response = await fetch(`${getBaseUrl()}/health`);
         if (response.ok) {
           setBackendStatus('connected');
         } else {
@@ -363,8 +364,8 @@ function App() {
                 <div className="mt-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
                   <h4 className="font-semibold text-blue-900 mb-2">Interactive API Documentation</h4>
                   <p className="text-blue-700">
-                    Visit <a href="http://localhost:3000/api-docs" target="_blank" className="underline">
-                      http://localhost:3000/api-docs
+                    Visit <a href={`${getBaseUrl()}/api-docs`} target="_blank" className="underline">
+                      {getBaseUrl()}/api-docs
                     </a> for complete Swagger/OpenAPI documentation with live testing capabilities.
                   </p>
                 </div>
