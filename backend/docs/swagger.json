@@ -11,8 +11,28 @@
   },
   "servers": [
     {
-      "url": "http://localhost:3000/api",
-      "description": "Development server"
+      "url": "https://namaste-icd-11.onrender.com/api",
+      "description": "Production server (Render.com)"
+    },
+    {
+      "url": "http://localhost:3001/api", 
+      "description": "Local development server"
+    },
+    {
+      "url": "{protocol}://{host}:{port}/api",
+      "description": "Custom server",
+      "variables": {
+        "protocol": {
+          "enum": ["http", "https"],
+          "default": "https"
+        },
+        "host": {
+          "default": "namaste-icd-11.onrender.com"
+        },
+        "port": {
+          "default": "443"
+        }
+      }
     }
   ],
   "paths": {

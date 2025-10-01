@@ -116,7 +116,25 @@ app.set('io', io);
 // API Documentation
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('./docs/swagger.json');
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+
+// Dynamic Swagger server configuration
+const getSwaggerConfig = () => {
+  const config = { ...swaggerDocument };
+  const baseUrl = process.env.NODE_ENV === 'production' 
+    ? `https://${process.env.RENDER_EXTERNAL_HOSTNAME || 'namaste-icd-11.onrender.com'}`
+    : `http://localhost:${process.env.PORT || 3001}`;
+  
+  config.servers = [
+    {
+      url: `${baseUrl}/api`,
+      description: process.env.NODE_ENV === 'production' ? 'Production server' : 'Development server'
+    }
+  ];
+  
+  return config;
+};
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(getSwaggerConfig()));
 
 // Error handling
 app.use(errorHandler);
