@@ -119,8 +119,9 @@ router.get('/mapping-quality', async (req, res) => {
   }
 });
 
-// POST /api/analytics/event (for tracking user interactions)
-router.post('/event', async (req, res) => {
+// POST /api/analytics/track (renamed from /event to avoid ad-blocker blocking)
+// Also available at /api/metrics/track as fallback
+router.post('/track', async (req, res) => {
   try {
     const { eventType, data } = req.body;
     

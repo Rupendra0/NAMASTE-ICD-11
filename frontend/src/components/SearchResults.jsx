@@ -67,11 +67,11 @@ const SearchResults = ({ results, loading }) => {
       const savedBundle = await fhirAPI.uploadBundle(bundle);
       setSavedBundle(savedBundle);
       
-      // Track encounter event
-      await analyticsAPI.trackEvent('encounter', { 
+      // Track encounter event (silently, don't break on failure)
+      analyticsAPI.trackEvent('encounter', { 
         codesCount: selectedCodes.length, 
         codes: selectedCodes 
-      });
+      }).catch(() => {});
       
     } catch (error) {
       // Error handling without console log

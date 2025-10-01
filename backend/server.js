@@ -82,6 +82,8 @@ app.use('/api/fhir', authMiddleware, fhirRoutes);
 app.use('/api/namaste', authMiddleware, namasteRoutes);
 app.use('/api/icd', authMiddleware, icdRoutes);
 app.use('/api/analytics', authMiddleware, analyticsRoutes);
+// Alternative route to avoid ad-blocker blocking
+app.use('/api/metrics', authMiddleware, analyticsRoutes);
 
 // Enhanced health check endpoint
 app.get('/health', (req, res) => {

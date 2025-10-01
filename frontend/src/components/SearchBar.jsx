@@ -25,8 +25,8 @@ const SearchBar = ({ onSearchResults, onLoading }) => {
       const results = await namasteAPI.searchTerms(searchQuery);
       onSearchResults(results);
       
-      // Track search event
-      await analyticsAPI.trackEvent('search', { query: searchQuery, resultCount: results.totalResults });
+      // Track search event (silently, don't break on failure)
+      analyticsAPI.trackEvent('search', { query: searchQuery, resultCount: results.totalResults }).catch(() => {});
       
     } catch (error) {
       setError('⚠️ Backend server not connected. Please start the server and try again.');

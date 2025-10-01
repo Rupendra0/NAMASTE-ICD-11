@@ -139,17 +139,25 @@ export const analyticsAPI = {
     return response.data;
   },
 
-  // Track event
+  // Track event (with fallback endpoints to avoid ad-blocker blocking)
   trackEvent: async (eventType, data) => {
-    try {
-      const response = await apiClient.post('/analytics/event', {
-        eventType, data
-      });
-      return response.data;
-    } catch (error) {
-      // Silently fail for demo mode
-      return { success: true, message: 'Demo mode - event tracked locally' };
+    const endpoints = ['/analytics/track', '/metrics/track'];
+    
+    for (const endpoint of endpoints) {
+      try {
+        const response = await apiClient.post(endpoint, {
+          eventType, data
+        });
+        return response.data;
+      } catch (error) {
+        // Try next endpoint
+        continue;
+      }
     }
+    
+    // All endpoints failed - silently fail (likely ad-blocker)
+    console.debug('Analytics tracking unavailable (likely blocked by ad-blocker or extension)');
+    return { success: false, message: 'Analytics unavailable', silentFailure: true };
   }
 };
 
